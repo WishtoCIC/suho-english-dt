@@ -1086,5 +1086,138 @@ window.DT_SETS = [
     "pic": "👬"
    }
   ]
+ },
+ {
+  "id": "2026-12-dsb2-l13",
+  "title": "DSB2 Lesson13: The Boy Who Cried Wolf",
+  "ko": "Lesson 13 단어 시험",
+  "added": "2026-12-04",
+  "source": [
+   "DSB2_LESSON13_Pretest.jpg",
+   "DSB2_LESSON13_VOCA.jpg"
+  ],
+  "units": [],
+  "vocabTitle": "DSB2 Lesson13 (20개)",
+  "vgroups": [
+   {
+    "name": "Vocabulary 1 (1~10번)",
+    "icon": "🍎",
+    "count": 10
+   },
+   {
+    "name": "Vocabulary 2 (11~20번)",
+    "icon": "🍌",
+    "count": 10
+   }
+  ],
+  "vocab": [
+   {
+    "en": "village",
+    "ko": "(시골) 마을",
+    "pic": "🏘️"
+   },
+   {
+    "en": "sheep",
+    "ko": "양, 양떼",
+    "pic": "🐑"
+   },
+   {
+    "en": "field",
+    "ko": "밭, 들판",
+    "pic": "🌾"
+   },
+   {
+    "en": "boring",
+    "ko": "재미없는, 지루한",
+    "pic": "🥱"
+   },
+   {
+    "en": "villager",
+    "ko": "(시골) 마을 사람",
+    "pic": "🧑‍🌾"
+   },
+   {
+    "en": "chase-chased",
+    "ko": "쫓다, 뒤쫓다",
+    "pic": "🏃",
+    "past": "쫓았다, 뒤쫓았다"
+   },
+   {
+    "en": "stick",
+    "ko": "막대기",
+    "pic": "🪵"
+   },
+   {
+    "en": "joke",
+    "ko": "농담, 장난",
+    "pic": "😜"
+   },
+   {
+    "en": "bring-brought",
+    "ko": "가져오다",
+    "pic": "🧺",
+    "past": "가져왔다"
+   },
+   {
+    "en": "tease-teased",
+    "ko": "놀리다, 장난하다",
+    "pic": "😝",
+    "past": "놀렸다, 장난했다"
+   },
+   {
+    "en": "lie down-lay down",
+    "ko": "눕다",
+    "pic": "🛌",
+    "past": "누웠다"
+   },
+   {
+    "en": "bush",
+    "ko": "덤불, 관목",
+    "pic": "🌿"
+   },
+   {
+    "en": "escape-escaped",
+    "ko": "달아나다",
+    "pic": "🚪",
+    "past": "달아났다"
+   },
+   {
+    "en": "save-saved",
+    "ko": "구하다",
+    "pic": "🛟",
+    "past": "구했다"
+   },
+   {
+    "en": "alone",
+    "ko": "혼자",
+    "pic": "🧍"
+   },
+   {
+    "en": "confused",
+    "ko": "혼란스러운",
+    "pic": "😕"
+   },
+   {
+    "en": "believe-believed",
+    "ko": "믿다",
+    "pic": "🤞",
+    "past": "믿었다"
+   },
+   {
+    "en": "truth",
+    "ko": "사실, 진실",
+    "pic": "✅"
+   },
+   {
+    "en": "lie",
+    "ko": "거짓말",
+    "pic": "💬"
+   },
+   {
+    "en": "liar",
+    "ko": "거짓말쟁이",
+    "pic": "🤥"
+   }
+  ]
  }
 ];
