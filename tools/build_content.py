@@ -86,6 +86,18 @@ def check(sets):
                 warns.append(f"{vw}: '{v['en']}' 는 현재-과거 형태인데 past(과거 뜻)가 없음")
         if 0 < len(s.get("vocab", [])) < 4:
             warns.append(f"{where} 단어가 4개 미만이면 고르기 보기가 부족함")
+        if "worksheet" in s:
+            sheet = s["worksheet"]
+            words = sheet["words"]
+            verbs = sheet["verbs"]
+            entries = words + [row["word"] for row in verbs]
+            if set(entries) != seen_en or len(entries) != len(seen_en):
+                errors.append(f"{where} 시험지에는 단어장 항목이 한 번씩 있어야 함")
+            if any("-" in word for word in words):
+                errors.append(f"{where} 현재-과거 동사는 시험지의 verbs에 넣어야 함")
+            for row in verbs:
+                if not re.fullmatch(r"[^-]+-[^-]+", row["word"]) or row["given"] not in {"ko", "present", "past"}:
+                    errors.append(f"{where} 시험지 동사 형태나 주어진 단서가 잘못됨: {row}")
     return errors, warns
 
 

@@ -115,6 +115,13 @@ canvas{display:block;width:100%;touch-action:none}
 .namein:focus{outline:none;border-color:var(--c4)}
 .lbl{font-size:26px;margin-bottom:10px}
 @media (max-width:800px){.modes{grid-template-columns:1fr}.q{font-size:28px}.ans{font-size:30px}.pic{font-size:64px;min-width:70px}}
+.sheet-table{width:100%;table-layout:fixed;border-collapse:collapse;margin:8px 0 18px;font-size:21px}
+.sheet-table th,.sheet-table td{padding:7px;border-bottom:2px solid var(--line);text-align:left;overflow-wrap:anywhere}
+.sheet-table th:first-child{width:3em}
+.sheet-table thead{background:var(--bg)}
+.sheet-table input,#sheet-notes{width:100%;min-height:42px;padding:7px;border:2px solid var(--line);border-radius:8px;font:inherit;color:var(--ink);user-select:text;-webkit-user-select:text}
+.sheet-feedback{display:block;font-size:.85em;color:#914122}
+#sheet-notes{display:block;margin:6px 0 16px}
 </style>
 </head>
 <body>
@@ -1342,6 +1349,174 @@ window.DT_SETS = [
     "pic": "🤥"
    }
   ]
+ },
+ {
+  "id": "2026-12-dsb2-l14",
+  "title": "DSB2 Lesson14: What are you playing?",
+  "ko": "Lesson 14 단어 시험",
+  "added": "2026-12-12",
+  "source": [
+   "27340.jpg",
+   "27341.jpg"
+  ],
+  "units": [],
+  "vocabTitle": "DSB2 Lesson 14 · Vocabulary List (47쪽)",
+  "vgroups": [
+   {
+    "name": "Chant (1~10번)",
+    "icon": "🎵",
+    "count": 10
+   },
+   {
+    "name": "Dialogue (11~20번)",
+    "icon": "💬",
+    "count": 10
+   }
+  ],
+  "vocab": [
+   {
+    "en": "fast",
+    "ko": "빠른",
+    "pic": "⚡"
+   },
+   {
+    "en": "jump-jumped",
+    "ko": "뛰다, 점프하다",
+    "pic": "🤾",
+    "past": "뛰었다, 점프했다"
+   },
+   {
+    "en": "tall",
+    "ko": "키가 큰",
+    "pic": "🦒"
+   },
+   {
+    "en": "hit-hit",
+    "ko": "때리다, 치다",
+    "pic": "🏏",
+    "past": "때렸다, 쳤다"
+   },
+   {
+    "en": "strong",
+    "ko": "강한, 힘센",
+    "pic": "💪"
+   },
+   {
+    "en": "golf",
+    "ko": "골프",
+    "pic": "⛳"
+   },
+   {
+    "en": "high",
+    "ko": "높이",
+    "pic": "⬆️"
+   },
+   {
+    "en": "field hockey",
+    "ko": "필드하키",
+    "pic": "🏑"
+   },
+   {
+    "en": "roll-rolled",
+    "ko": "구르다, 굴러가다",
+    "pic": "🎳",
+    "past": "굴렀다, 굴러갔다"
+   },
+   {
+    "en": "far",
+    "ko": "멀리",
+    "pic": "🔭"
+   },
+   {
+    "en": "ballpark",
+    "ko": "야구장",
+    "pic": "⚾"
+   },
+   {
+    "en": "near",
+    "ko": "(거리상으로) 가까운",
+    "pic": "📍"
+   },
+   {
+    "en": "interesting",
+    "ko": "재미있는, 흥미로운",
+    "pic": "🤩"
+   },
+   {
+    "en": "skateboard-skateboarded",
+    "ko": "스케이트 보드를 타다",
+    "pic": "🛹",
+    "past": "스케이트 보드를 탔다"
+   },
+   {
+    "en": "dangerous",
+    "ko": "위험한",
+    "pic": "⚠️"
+   },
+   {
+    "en": "safe",
+    "ko": "안전한",
+    "pic": "🦺"
+   },
+   {
+    "en": "court",
+    "ko": "(테니스) 경기장",
+    "pic": "🎾"
+   },
+   {
+    "en": "awesome",
+    "ko": "기가 막히게 좋은, 굉장한",
+    "pic": "🌟"
+   },
+   {
+    "en": "racket",
+    "ko": "(테니스 등의) 라켓",
+    "pic": "🏸"
+   },
+   {
+    "en": "outside",
+    "ko": "밖, 바깥",
+    "pic": "🌳"
+   }
+  ],
+  "worksheet": {
+   "words": [
+    "golf",
+    "high",
+    "strong",
+    "field hockey",
+    "fast",
+    "tall",
+    "far",
+    "outside",
+    "racket",
+    "awesome",
+    "ballpark",
+    "safe",
+    "dangerous",
+    "near",
+    "court",
+    "interesting"
+   ],
+   "verbs": [
+    {
+     "word": "hit-hit",
+     "given": "present"
+    },
+    {
+     "word": "roll-rolled",
+     "given": "ko"
+    },
+    {
+     "word": "jump-jumped",
+     "given": "past"
+    },
+    {
+     "word": "skateboard-skateboarded",
+     "given": "ko"
+    }
+   ]
+  }
  }
 ];
 </script>
@@ -1541,6 +1716,7 @@ function home(){
   UNITS.map((u,i)=>{const d=(S.done[u.id]||[]).length;return `<button class="tile" style="background:${u.color}" onclick="unitMenu(${i})"><div><div class="big">${u.emoji}</div><div class="t en">${u.title}</div><div class="s">${u.ko} · ${u.page}</div></div><div class="prog">⭐ ${d} / ${u.items.length}</div></button>`}).join('')+
   (SET.chant?`<button class="tile" style="background:linear-gradient(135deg,#B07CFF,#4AA8FF)" onclick="chantHome()"><div><div class="big">🧩</div><div class="t">${SET.chant.title||'인칭대명사 표'}</div><div class="s">${SET.chant.ko||'표의 빈칸을 채우며 외워요'}</div></div><div class="prog">🏅 ${CLEVELS.filter(l=>SS.cdone[l.id]).length} / ${CLEVELS.length} 단계</div></button>`:'')+
   (VOCAB.length?`<button class="tile" style="background:linear-gradient(135deg,#4AA8FF,#4CC38A)" onclick="vocabHome()"><div><div class="big">🔤</div><div class="t">Pre-test (${VOCAB.length}개)</div><div class="s">영어 ➜ 한글, 한글 ➜ 영어 차근차근</div></div><div class="prog">🏅 단계별 5단계</div></button>`:'')+`
+   ${SET.worksheet?`<button class="tile" style="background:var(--c4)" onclick="worksheetHome()"><div><div class="big">📝</div><div class="t">연습 시험지</div><div class="s">뜻을 보고 쓰기 · 동사 빈칸 채우기</div></div><div class="prog">시험지 순서로 풀기</div></button>`:''}
    ${UNITS.length?`<button class="tile" style="background:linear-gradient(135deg,#FF7A59,#B07CFF)" onclick="challenge(10)"><div><div class="big">🏆</div><div class="t">실전 DT 도전!</div><div class="s">랜덤 10문제 · 시험처럼 풀어보기</div></div><div class="prog">⭐ 보너스 별</div></button>`:''}
    <button class="tile" style="background:#7B6A5E" onclick="stickers()"><div><div class="big">📒</div><div class="t">스티커 북</div><div class="s">모은 스티커 구경하기</div></div><div class="prog">${Math.min(st,STICKERS.length)} / ${STICKERS.length}</div></button>
   </div>
@@ -1559,7 +1735,7 @@ function setPicker(){
   $('#app').innerHTML=topbar('📚 어떤 시험을 공부할까?','home()')+
   `<div class="grid">`+SETS.slice().reverse().map(x=>{
     const n=(x.units||[]).reduce((s,u)=>s+u.items.length,0),d=(x.units||[]).reduce((s,u)=>s+((S.done[u.id]||[]).length),0);
-    return `<button class="tile" style="background:${x.id===SET.id?'linear-gradient(135deg,#FF7A59,#B07CFF)':'#7B6A5E'}" onclick="useSet('${x.id}');home()"><div><div class="big">${x.id===SET.id?'📖':'📕'}</div><div class="t">${x.ko||x.title}</div><div class="s en">${x.title||''}</div><div class="s">${n?`문장 ${n}문제 · `:''}단어 ${(x.vocab||[]).length}개</div></div><div class="prog">${n?`⭐ ${d} / ${n}`:'🔤 단어만'}${x.id===SET.id?' · 지금 공부 중':''}</div></button>`;
+    return `<button class="tile" style="background:${x.id===SET.id?'linear-gradient(135deg,#FF7A59,#B07CFF)':'#7B6A5E'}" onclick="useSet('${x.id}');home()"><div><div class="big">${x.id===SET.id?'📖':'📕'}</div><div class="t">${x.ko||x.title}</div><div class="s en">${x.title||''}</div><div class="s">${n?`문장 ${n}문제 · `:''}단어 ${(x.vocab||[]).length}개</div></div><div class="prog">${n?`⭐ ${d} / ${n}`:x.worksheet?'📝 연습 시험지':'🔤 단어만'}${x.id===SET.id?' · 지금 공부 중':''}</div></button>`;
   }).join('')+`</div>`;
 }
 /* ===================== 단원 메뉴 ===================== */
@@ -1833,6 +2009,80 @@ function addWrong(i){if(!SS.wrong.includes(i)){SS.wrong.push(i);save();}}
 function rmWrong(i){SS.wrong=SS.wrong.filter(x=>x!==i);save();}
 function vgList(g){if(g==='wrong')return SS.wrong.slice();const [a,b]=VGROUPS[g].range;return Array.from({length:b-a},(_,k)=>a+k);}
 function vgName(g){return g==='wrong'?'❗ 틀린 단어 다시':VGROUPS[g].icon+' '+VGROUPS[g].name;}
+
+/* 교재 연습 시험지 */
+function worksheetHome(){
+  stopTalk();
+  const sheet=SET.worksheet;
+  const draft=SS.worksheet||(SS.worksheet={});
+  const vocabByWord=new Map(VOCAB.map(v=>[v.en,v]));
+  const expected=new Map();
+  const labels={ko:'한국어 뜻',present:'현재형',past:'과거형',en:'영어'};
+  function blank(number,field,answer){
+    const key=number+'-'+field;
+    expected.set(key,answer);
+    return `<input name="${key}" aria-label="${number}번 ${labels[field]}" lang="${field==='ko'?'ko':'en'}" value="${escA(draft[key]||'')}" autocomplete="off" autocapitalize="off" spellcheck="false"><small class="sheet-feedback"></small>`;
+  }
+  const words=sheet.words.map((word,i)=>{
+    const number=i+1;
+    return `<tr><th scope="row">${number}</th><td>${esc(vocabByWord.get(word).ko)}</td><td>${blank(number,'en',word)}</td></tr>`;
+  });
+  const verbs=sheet.verbs.map(({word,given},i)=>{
+    const number=words.length+i+1;
+    const [present,past]=word.split('-');
+    const forms={ko:vocabByWord.get(word).ko,present,past};
+    const cells=Object.entries(forms).map(([field,answer])=>
+      '<td>'+(field===given?esc(answer):blank(number,field,answer))+'</td>');
+    return `<tr><th scope="row">${number}</th>${cells.join('')}</tr>`;
+  });
+  $('#app').innerHTML=topbar('📝 연습 시험지','home()')+`
+    <form class="card" id="worksheet">
+      <h2 class="en">${esc(SET.title)}</h2>
+      <table class="sheet-table"><caption>뜻을 보고 영어로 쓰세요.</caption>
+        <thead><tr><th>번호</th><th>한국어</th><th>영어</th></tr></thead><tbody>${words.join('')}</tbody></table>
+      <table class="sheet-table"><caption>주어진 단서를 보고 남은 두 칸을 채우세요.</caption>
+        <thead><tr><th>번호</th><th>한국어</th><th>영어 (현재형)</th><th>영어 (과거형)</th></tr></thead><tbody>${verbs.join('')}</tbody></table>
+      <label for="sheet-notes">틀린 단어 쓰기 연습</label>
+      <textarea id="sheet-notes" name="notes" rows="3">${esc(draft.notes||'')}</textarea>
+      <button class="btn b4" type="submit">채점하기</button>
+      <strong role="status" id="sheet-score"></strong>
+      <button class="tg" type="button" id="sheet-retry" hidden>다시 풀기</button>
+    </form>`;
+  const form=$('#worksheet');
+  $('#sheet-retry').onclick=()=>{
+    for(const key of expected.keys())delete draft[key];
+    save();
+    worksheetHome();
+    $('#worksheet input').focus();
+  };
+  form.oninput=({target})=>{
+    draft[target.name]=target.value;
+    save();
+    if(target.name!=='notes'){
+      target.nextElementSibling.textContent='';
+      $('#sheet-score').textContent='';
+    }
+  };
+  form.onsubmit=event=>{
+    event.preventDefault();
+    const missed=new Set();
+    for(const [key,answer] of expected){
+      const input=form.elements.namedItem(key);
+      const [number,field]=key.split('-');
+      const value=input.value.trim().toLowerCase().replace(/\s+/g,' ');
+      let correct=value===answer;
+      if(field==='ko'){
+        const meanings=answer.split(',').map(part=>part.replace(/\s/g,''));
+        correct=value.split(',').every(part=>meanings.includes(part.replace(/\s/g,'')));
+      }
+      if(!correct)missed.add(number);
+      input.nextElementSibling.textContent=correct?'✓ 정답':'정답 · '+answer;
+    }
+    const total=words.length+verbs.length;
+    $('#sheet-retry').hidden=false;
+    $('#sheet-score').textContent=` ${total}문제 중 ${total-missed.size}문제 정답`;
+  };
+}
 
 function vocabHome(){
   stopTalk();

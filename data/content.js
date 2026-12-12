@@ -1219,5 +1219,173 @@ window.DT_SETS = [
     "pic": "🤥"
    }
   ]
+ },
+ {
+  "id": "2026-12-dsb2-l14",
+  "title": "DSB2 Lesson14: What are you playing?",
+  "ko": "Lesson 14 단어 시험",
+  "added": "2026-12-12",
+  "source": [
+   "27340.jpg",
+   "27341.jpg"
+  ],
+  "units": [],
+  "vocabTitle": "DSB2 Lesson 14 · Vocabulary List (47쪽)",
+  "vgroups": [
+   {
+    "name": "Chant (1~10번)",
+    "icon": "🎵",
+    "count": 10
+   },
+   {
+    "name": "Dialogue (11~20번)",
+    "icon": "💬",
+    "count": 10
+   }
+  ],
+  "vocab": [
+   {
+    "en": "fast",
+    "ko": "빠른",
+    "pic": "⚡"
+   },
+   {
+    "en": "jump-jumped",
+    "ko": "뛰다, 점프하다",
+    "pic": "🤾",
+    "past": "뛰었다, 점프했다"
+   },
+   {
+    "en": "tall",
+    "ko": "키가 큰",
+    "pic": "🦒"
+   },
+   {
+    "en": "hit-hit",
+    "ko": "때리다, 치다",
+    "pic": "🏏",
+    "past": "때렸다, 쳤다"
+   },
+   {
+    "en": "strong",
+    "ko": "강한, 힘센",
+    "pic": "💪"
+   },
+   {
+    "en": "golf",
+    "ko": "골프",
+    "pic": "⛳"
+   },
+   {
+    "en": "high",
+    "ko": "높이",
+    "pic": "⬆️"
+   },
+   {
+    "en": "field hockey",
+    "ko": "필드하키",
+    "pic": "🏑"
+   },
+   {
+    "en": "roll-rolled",
+    "ko": "구르다, 굴러가다",
+    "pic": "🎳",
+    "past": "굴렀다, 굴러갔다"
+   },
+   {
+    "en": "far",
+    "ko": "멀리",
+    "pic": "🔭"
+   },
+   {
+    "en": "ballpark",
+    "ko": "야구장",
+    "pic": "⚾"
+   },
+   {
+    "en": "near",
+    "ko": "(거리상으로) 가까운",
+    "pic": "📍"
+   },
+   {
+    "en": "interesting",
+    "ko": "재미있는, 흥미로운",
+    "pic": "🤩"
+   },
+   {
+    "en": "skateboard-skateboarded",
+    "ko": "스케이트 보드를 타다",
+    "pic": "🛹",
+    "past": "스케이트 보드를 탔다"
+   },
+   {
+    "en": "dangerous",
+    "ko": "위험한",
+    "pic": "⚠️"
+   },
+   {
+    "en": "safe",
+    "ko": "안전한",
+    "pic": "🦺"
+   },
+   {
+    "en": "court",
+    "ko": "(테니스) 경기장",
+    "pic": "🎾"
+   },
+   {
+    "en": "awesome",
+    "ko": "기가 막히게 좋은, 굉장한",
+    "pic": "🌟"
+   },
+   {
+    "en": "racket",
+    "ko": "(테니스 등의) 라켓",
+    "pic": "🏸"
+   },
+   {
+    "en": "outside",
+    "ko": "밖, 바깥",
+    "pic": "🌳"
+   }
+  ],
+  "worksheet": {
+   "words": [
+    "golf",
+    "high",
+    "strong",
+    "field hockey",
+    "fast",
+    "tall",
+    "far",
+    "outside",
+    "racket",
+    "awesome",
+    "ballpark",
+    "safe",
+    "dangerous",
+    "near",
+    "court",
+    "interesting"
+   ],
+   "verbs": [
+    {
+     "word": "hit-hit",
+     "given": "present"
+    },
+    {
+     "word": "roll-rolled",
+     "given": "ko"
+    },
+    {
+     "word": "jump-jumped",
+     "given": "past"
+    },
+    {
+     "word": "skateboard-skateboarded",
+     "given": "ko"
+    }
+   ]
+  }
  }
 ];
