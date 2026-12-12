@@ -122,12 +122,19 @@ canvas{display:block;width:100%;touch-action:none}
 .sheet-table input,#sheet-notes{width:100%;min-height:42px;padding:7px;border:2px solid var(--line);border-radius:8px;font:inherit;color:var(--ink);user-select:text;-webkit-user-select:text}
 .sheet-feedback{display:block;font-size:.85em;color:#914122}
 #sheet-notes{display:block;margin:6px 0 16px}
+.pen-pad svg{width:100%;display:block;border:2px solid var(--line);border-radius:10px;background:linear-gradient(to bottom,#fff 79%,#d1e1ed 80%,#fff 81%);touch-action:none;cursor:crosshair}
+.pen-pad polyline{fill:none;stroke:#253246;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.pen-undo{background:transparent;color:var(--sub);min-height:30px}
+.pen-undo:disabled{visibility:hidden}
+#worksheet label.pen-reading{font-size:15px;color:var(--sub)}
+.sheet-switch{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="fx"></div>
 <script src="data/content.js"></script>
+<script src="worksheet-pen.js"></script>
 <script>
 const STICKERS=['🦖','🚀','🦄','🐯','🐬','🌈','🏆','🦁','🐼','🛸','🐙','👑','🍦','⚽','🦕','🐉','🎸','🌟','🦊','🎉'];
 const PER_STICKER=10;
@@ -623,12 +630,21 @@ function worksheetHome(){
   stopTalk();
   const sheet=SET.worksheet;
   const draft=SS.worksheet||(SS.worksheet={});
+  const pen=SS.worksheetPen ||= {ink:{},readings:{}};
+  const hasTyped=Object.values(draft).some(Boolean);
+  const penMode=(SS.worksheetMode || (matchMedia('(pointer:coarse)').matches&&!hasTyped?'pen':'keyboard'))==='pen';
   const vocabByWord=new Map(VOCAB.map(v=>[v.en,v]));
   const expected=new Map();
   const labels={ko:'한국어 뜻',present:'현재형',past:'과거형',en:'영어'};
   function blank(number,field,answer){
     const key=number+'-'+field;
     expected.set(key,answer);
+    const label=number+'번 '+labels[field];
+    if(penMode){
+      const reading=pen.readings[key];
+      return sheetPenPad(key,label)+`<label class="pen-reading" ${reading?'':'hidden'}>읽힌 답
+        <input name="${key}" aria-label="${label} 읽힌 답" value="${escA(reading?.text||'')}" autocomplete="off" spellcheck="false"></label><small class="sheet-feedback"></small>`;
+    }
     return `<input name="${key}" aria-label="${number}번 ${labels[field]}" lang="${field==='ko'?'ko':'en'}" value="${escA(draft[key]||'')}" autocomplete="off" autocapitalize="off" spellcheck="false"><small class="sheet-feedback"></small>`;
   }
   const words=sheet.words.map((word,i)=>{
@@ -646,33 +662,87 @@ function worksheetHome(){
   $('#app').innerHTML=topbar('📝 연습 시험지','home()')+`
     <form class="card" id="worksheet">
       <h2 class="en">${esc(SET.title)}</h2>
+      <div class="sheet-switch">
+        <button type="button" class="tg" data-mode="pen" aria-pressed="${penMode}">✍️ S펜으로 쓰기</button>
+        <button type="button" class="tg" data-mode="keyboard" aria-pressed="${!penMode}">⌨️ 키보드로 쓰기</button>
+        ${penMode?'빈칸에 S펜으로 쓰고 아래에서 채점하세요.':''}
+      </div>
       <table class="sheet-table"><caption>뜻을 보고 영어로 쓰세요.</caption>
         <thead><tr><th>번호</th><th>한국어</th><th>영어</th></tr></thead><tbody>${words.join('')}</tbody></table>
       <table class="sheet-table"><caption>주어진 단서를 보고 남은 두 칸을 채우세요.</caption>
         <thead><tr><th>번호</th><th>한국어</th><th>영어 (현재형)</th><th>영어 (과거형)</th></tr></thead><tbody>${verbs.join('')}</tbody></table>
-      <label for="sheet-notes">틀린 단어 쓰기 연습</label>
-      <textarea id="sheet-notes" name="notes" rows="3">${esc(draft.notes||'')}</textarea>
+      ${penMode?'<div>틀린 단어 쓰기 연습</div>'+sheetPenPad('notes','틀린 단어 쓰기 연습',true):`<label for="sheet-notes">틀린 단어 쓰기 연습</label>
+      <textarea id="sheet-notes" name="notes" rows="3">${esc(draft.notes||'')}</textarea>`}
       <button class="btn b4" type="submit">채점하기</button>
       <strong role="status" id="sheet-score"></strong>
       <button class="tg" type="button" id="sheet-retry" hidden>다시 풀기</button>
     </form>`;
   const form=$('#worksheet');
+  const score=$('#sheet-score');
+  const feedback=key=>form.elements.namedItem(key).closest('td').querySelector('.sheet-feedback');
+  for(const button of form.querySelectorAll('[data-mode]')){
+    button.classList.toggle('on',button.getAttribute('aria-pressed')==='true');
+    button.onclick=()=>{SS.worksheetMode=button.dataset.mode;save();worksheetHome();};
+  }
+  if(penMode)attachSheetPads(form,pen,key=>{
+    if(key!=='notes'){
+      delete pen.readings[key];
+      const input=form.elements.namedItem(key);
+      input.value='';
+      input.parentElement.hidden=true;
+      feedback(key).textContent='';
+      score.textContent='';
+    }
+    save();
+  });
   $('#sheet-retry').onclick=()=>{
-    for(const key of expected.keys())delete draft[key];
+    for(const key of expected.keys()){
+      if(penMode){delete pen.ink[key];delete pen.readings[key];}
+      else delete draft[key];
+    }
     save();
     worksheetHome();
-    $('#worksheet input').focus();
+    document.querySelector(penMode?'[data-mode=pen]':'#worksheet input').focus();
   };
   form.oninput=({target})=>{
-    draft[target.name]=target.value;
+    if(penMode)pen.readings[target.name]={text:target.value,review:false};
+    else draft[target.name]=target.value;
     save();
     if(target.name!=='notes'){
-      target.nextElementSibling.textContent='';
+      feedback(target.name).textContent='';
       $('#sheet-score').textContent='';
     }
   };
-  form.onsubmit=event=>{
+  form.onsubmit=async event=>{
     event.preventDefault();
+    if(form.inert)return;
+    if(penMode){
+      const keys=[...expected.keys()];
+      // A second press confirms a previously displayed, nonempty transcription.
+      for(const key of keys){
+        const r=pen.readings[key];
+        if(r?.review && r.text)r.review=false;
+      }
+      form.inert=true;
+      try{
+        await readSheetInk(form,pen,keys,score);
+      }catch(error){
+        console.warn('Worksheet OCR:',error);
+        for(const key of keys){
+          if(pen.ink[key]?.length && !pen.readings[key])form.elements.namedItem(key).parentElement.hidden=false;
+        }
+        score.textContent='필기를 읽지 못했어요. 다시 채점하거나 필기 아래에 읽힌 답을 입력해 주세요.';
+        return;
+      }finally{form.inert=false;}
+      if(!form.isConnected)return;
+      const uncertain=keys.filter(key=>pen.ink[key]?.length && (!pen.readings[key]?.text?.trim()||pen.readings[key].review));
+      if(uncertain.length){
+        for(const key of uncertain)feedback(key).textContent='읽힌 답을 확인해 주세요.';
+        score.textContent=`확인이 필요한 ${uncertain.length}칸의 글자를 확인하고 다시 채점해 주세요.`;
+        form.elements.namedItem(uncertain[0]).focus();
+        return;
+      }
+    }
     const missed=new Set();
     for(const [key,answer] of expected){
       const input=form.elements.namedItem(key);
@@ -684,7 +754,7 @@ function worksheetHome(){
         correct=value.split(',').every(part=>meanings.includes(part.replace(/\s/g,'')));
       }
       if(!correct)missed.add(number);
-      input.nextElementSibling.textContent=correct?'✓ 정답':'정답 · '+answer;
+      feedback(key).textContent=correct?'✓ 정답':'정답 · '+answer;
     }
     const total=words.length+verbs.length;
     $('#sheet-retry').hidden=false;

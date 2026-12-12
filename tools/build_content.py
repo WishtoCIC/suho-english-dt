@@ -128,7 +128,10 @@ def main():
     html = (ROOT / "index.html").read_text(encoding="utf8")
     tag = '<script src="data/content.js"></script>'
     assert tag in html, "index.html 에 data/content.js 스크립트 태그가 없음"
-    (ROOT / "standalone.html").write_text(html.replace(tag, "<script>\n" + js + "</script>"), encoding="utf8")
+    offline = html.replace(tag, "<script>\n" + js + "</script>")
+    pen_script = (ROOT / "worksheet-pen.js").read_text(encoding="utf8")
+    offline = offline.replace('<script src="worksheet-pen.js"></script>', "<script>\n" + pen_script + "</script>")
+    (ROOT / "standalone.html").write_text(offline, encoding="utf8")
 
     for s in sets:
         n = sum(len(u["items"]) for u in s.get("units", []))
