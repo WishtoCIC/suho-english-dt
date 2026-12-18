@@ -1,0 +1,51 @@
+{
+  "id": "2026-12-dsb2-l15",
+  "title": "DSB2 Lesson15: The Honest Woodcutter",
+  "ko": "Lesson 15 단어 시험",
+  "added": "2026-12-18",
+  "source": ["Scan_20261218_171615.jpg", "Scan_20261218_171628.jpg"],
+  "units": [],
+  "vocabTitle": "DSB2 Lesson 15 · Vocabulary List (71쪽)",
+  "vgroups": [
+    {"name": "Vocabulary 1 (1~10번)", "icon": "🍎", "count": 10},
+    {"name": "Vocabulary 2 (11~20번)", "icon": "🍌", "count": 10}
+  ],
+  "vocab": [
+    {"en": "chop-chopped", "ko": "자르다", "pic": "🪓", "past": "잘랐다"},
+    {"en": "slip-slipped", "ko": "미끄러지다", "pic": "🧊", "past": "미끄러졌다"},
+    {"en": "lose-lost", "ko": "잃어버리다", "pic": "🔍", "past": "잃어버렸다"},
+    {"en": "bronze", "ko": "동", "pic": "🥉"},
+    {"en": "silver", "ko": "은", "pic": "🥈"},
+    {"en": "gold", "ko": "금", "pic": "🥇"},
+    {"en": "honest", "ko": "정직한", "pic": "🤝"},
+    {"en": "reward-rewarded", "ko": "상을 주다, 보상하다", "pic": "🏆", "past": "상을 주었다, 보상했다"},
+    {"en": "keep-kept", "ko": "간직하다", "pic": "📦", "past": "간직했다"},
+    {"en": "amazing", "ko": "놀라운", "pic": "🤩"},
+    {"en": "sneaky", "ko": "교활한", "pic": "🦊"},
+    {"en": "greedy", "ko": "욕심이 많은", "pic": "🤑"},
+    {"en": "shiny", "ko": "빛나는", "pic": "✨"},
+    {"en": "throw-threw", "ko": "던지다", "pic": "🥎", "past": "던졌다"},
+    {"en": "pretend-pretended", "ko": "~인 척 하다", "pic": "🎭", "past": "~인 척 했다"},
+    {"en": "mine", "ko": "나의 것", "pic": "🙋"},
+    {"en": "turn-turned", "ko": "변하게 하다, 바꾸다", "pic": "🔄", "past": "변하게 했다, 바꿨다"},
+    {"en": "teach-taught", "ko": "가르치다", "pic": "🧑‍🏫", "past": "가르쳤다"},
+    {"en": "hop-hopped", "ko": "깡충깡충 뛰다", "pic": "🐇", "past": "깡충깡충 뛰었다"},
+    {"en": "trouble", "ko": "문제, 곤란한 상황", "pic": "⚠️"}
+  ],
+  "worksheet": {
+    "words": ["silver", "bronze", "honest", "gold", "amazing", "sneaky", "greedy", "mine", "shiny", "trouble"],
+    "wordClues": {"trouble": "문제, 곤란"},
+    "verbs": [
+      {"word": "slip-slipped", "given": "ko"},
+      {"word": "lose-lost", "given": "present"},
+      {"word": "reward-rewarded", "given": "ko"},
+      {"word": "chop-chopped", "given": "present"},
+      {"word": "keep-kept", "given": "past"},
+      {"word": "throw-threw", "given": "ko"},
+      {"word": "pretend-pretended", "given": "past"},
+      {"word": "teach-taught", "given": "present"},
+      {"word": "hop-hopped", "given": "present"},
+      {"word": "turn-turned", "given": "ko"}
+    ]
+  }
+}

@@ -649,7 +649,7 @@ function worksheetHome(){
   }
   const words=sheet.words.map((word,i)=>{
     const number=i+1;
-    return `<tr><th scope="row">${number}</th><td>${esc(vocabByWord.get(word).ko)}</td><td>${blank(number,'en',word)}</td></tr>`;
+    return `<tr><th scope="row">${number}</th><td>${esc(sheet.wordClues?.[word] ?? vocabByWord.get(word).ko)}</td><td>${blank(number,'en',word)}</td></tr>`;
   });
   const verbs=sheet.verbs.map(({word,given},i)=>{
     const number=words.length+i+1;
@@ -750,8 +750,9 @@ function worksheetHome(){
       const value=input.value.trim().toLowerCase().replace(/\s+/g,' ');
       let correct=value===answer;
       if(field==='ko'){
-        const meanings=answer.split(',').map(part=>part.replace(/\s/g,''));
-        correct=value.split(',').every(part=>meanings.includes(part.replace(/\s/g,'')));
+        const normalizeMeaning=part=>part.replace(/\s/g,'').replace(/^[~～]/,'');
+        const meanings=answer.split(',').map(normalizeMeaning);
+        correct=value.split(',').every(part=>meanings.includes(normalizeMeaning(part)));
       }
       if(!correct)missed.add(number);
       feedback(key).textContent=correct?'✓ 정답':'정답 · '+answer;
